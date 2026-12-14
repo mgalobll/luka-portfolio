@@ -1,39 +1,25 @@
-import { Badge } from "./Badge";
-import { ButtonLink } from "./ButtonLink";
+import type { Project } from "@/content/site";
+import { Tags } from "./Tags";
 
-type Link = { label: string; href: string };
-type Props = {
-  title: string;
-  description: string;
-  tech: string[];
-  links?: Link[];
-};
+export function ProjectCard({ project, letter }: { project: Project; letter: string }) {
+  const body = (
+    <>
+      <h3 className="m-0 text-[15px] font-semibold text-strong">
+        <span className="text-accent">{letter})</span> {project.title}
+        {project.href && <span aria-hidden="true" className="text-dim"> ↗</span>}
+      </h3>
+      <p className="m-0 text-[14px]">{project.summary}</p>
+      <Tags items={project.tags} className="mt-auto tracking-[1px]" />
+    </>
+  );
+  const box = "flex flex-col gap-1.5 border border-line px-[18px] py-4 text-text";
 
-export function ProjectCard({ title, description, tech, links }: Props) {
-  return (
-    <div className="rounded-2xl border border-border bg-card/40 p-6 hover:bg-card/60 transition shadow-soft">
-      <div className="flex items-start justify-between gap-4">
-        <div className="space-y-2">
-          <h3 className="text-lg font-semibold">{title}</h3>
-          <p className="text-sm text-muted leading-relaxed">{description}</p>
-        </div>
-      </div>
-
-      <div className="mt-4 flex flex-wrap gap-2">
-        {tech.map((t) => (
-          <Badge key={t}>{t}</Badge>
-        ))}
-      </div>
-
-      {links?.length ? (
-        <div className="mt-5 flex flex-wrap gap-2">
-          {links.map((l) => (
-            <ButtonLink key={l.href} href={l.href} external>
-              {l.label}
-            </ButtonLink>
-          ))}
-        </div>
-      ) : null}
-    </div>
+  // Only real links get link styling; private/internal projects are plain cards.
+  return project.href ? (
+    <a href={project.href} className={`${box} transition-colors hover:border-accent hover:text-text hover:no-underline`}>
+      {body}
+    </a>
+  ) : (
+    <article className={box}>{body}</article>
   );
 }

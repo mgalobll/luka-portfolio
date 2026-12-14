@@ -1,42 +1,26 @@
-import { Container } from "./Container";
+import Link from "next/link";
+import { nav, site } from "@/content/site";
 
-const links = [
-  { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Experience" },
-  { href: "#skills", label: "Skills" },
-  { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact" },
-];
-
-export function Nav() {
+export function Nav({ cwd = "home" }: { cwd?: string }) {
   return (
-    <div className="sticky top-0 z-50 border-b border-border/70 bg-bg/70 backdrop-blur">
-      <Container>
-        <div className="flex h-14 items-center justify-between">
-          <a href="#" className="font-semibold tracking-tight">
-            Luka Mgaloblishvili
-          </a>
-          <nav className="hidden md:flex items-center gap-6">
-            {links.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                className="text-sm text-muted hover:text-text transition"
-              >
+    <header className="flex flex-wrap items-center justify-between gap-4 border-b border-dashed border-line pb-4 text-[13px]">
+      <Link href="/" className="text-dim hover:text-dim hover:no-underline">
+        {site.prompt.user}@{site.prompt.host}:~$ <span className="text-text">cd {cwd}</span>
+        <span className="cursor" aria-hidden="true" />
+      </Link>
+      <nav aria-label="Sections">
+        <ul className="m-0 flex list-none flex-wrap gap-5 p-0">
+          {nav.map((l) => (
+            <li key={l.href}>
+              <a href={l.href}>
+                <span aria-hidden="true">[[ </span>
                 {l.label}
+                <span aria-hidden="true"> ]]</span>
               </a>
-            ))}
-          </nav>
-          <a
-            href="/resume.pdf"
-            className="text-sm rounded-xl border border-border bg-card/40 px-3 py-1.5 hover:bg-card/70 transition"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Resume
-          </a>
-        </div>
-      </Container>
-    </div>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
   );
 }

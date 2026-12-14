@@ -1,35 +1,50 @@
-# Luka Portfolio (Next.js v1)
+# lukamgaloblishvili.com
 
-Dark-theme personal portfolio site for **lukamgaloblishvili.com**.
+Next.js 14 (App Router) + Tailwind, statically generated, deployed on Vercel.
 
-## Getting started
-
-1) Install dependencies
 ```bash
 npm install
+npm run dev     # http://localhost:3000
+npm run build
 ```
 
-2) Run locally
+## Where things live
+
+| What | Where |
+|---|---|
+| All page copy (bio, roles, projects, education, links) | `content/site.ts` |
+| Dev notes (markdown + frontmatter) | `content/notes/*.md`, see `_example.md` |
+| Design tokens (colours) | CSS variables in `app/globals.css`, mapped in `tailwind.config.ts` |
+| Fonts | `app/layout.tsx` (`next/font`: IBM Plex Mono, VT323) |
+| OG image | `app/opengraph-image.tsx` (generated at build) |
+
+Copy edits should only ever touch `content/`.
+
+## Dev notes
+
+Add `content/notes/my-slug.md`:
+
+```md
+---
+title: My post
+date: 2026-12-14
+summary: optional, shown on /notes
+draft: true   # optional: visible in `npm run dev` only
+---
+```
+
+Files starting with `_` are ignored.
+
+## Photo
+
+`public/photo-dither.png` is pre-dithered in the site palette. To regenerate from a new source photo:
+
 ```bash
-npm run dev
+node scripts/dither-photo.mjs path/to/photo.jpg
 ```
 
-Open http://localhost:3000
+Crop band and contrast are constants at the top of the script.
 
-## Deploy (Vercel)
+## Light mode
 
-1) Push this repo to GitHub
-2) Import into Vercel
-3) Add your custom domain: **lukamgaloblishvili.com**
-4) Follow Vercel’s DNS instructions (typically A/AAAA or CNAME records)
-
-## Assets
-
-- `public/headshot.png` — your hero headshot
-- `public/resume.pdf` — your resume link used in the nav + contact section
-- `public/og.svg` — OpenGraph image placeholder (optional: export to `og.png` and update metadata in `app/layout.tsx`)
-
-## Customize
-
-- Main content lives in `app/page.tsx`
-- Theme tokens in `tailwind.config.ts`
+Not designed yet. Add a `[data-theme="light"]` block overriding the variables in `app/globals.css`.
