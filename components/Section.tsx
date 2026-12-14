@@ -1,23 +1,34 @@
 export function Section({
   id,
-  eyebrow,
   title,
+  aside,
+  gap = "gap-6",
+  className = "",
   children,
 }: {
   id?: string;
-  eyebrow?: string;
   title: string;
+  aside?: React.ReactNode;
+  gap?: string;
+  className?: string;
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-24 py-14 md:py-18">
-      <div className="mb-6 space-y-2">
-        {eyebrow ? (
-          <p className="text-xs font-semibold tracking-widest text-muted uppercase">{eyebrow}</p>
-        ) : null}
-        <h2 className="text-2xl md:text-3xl font-semibold">{title}</h2>
+    <section id={id} aria-labelledby={id && `${id}-h`} className={`flex scroll-mt-8 flex-col ${gap} ${className}`}>
+      <div className="flex items-baseline justify-between gap-4">
+        <SectionHeading id={id && `${id}-h`}>{title}</SectionHeading>
+        {aside}
       </div>
       {children}
     </section>
+  );
+}
+
+export function SectionHeading({ id, children }: { id?: string; children: React.ReactNode }) {
+  return (
+    <h2 id={id} className="m-0 text-[13px] font-semibold uppercase tracking-[3px] text-accent">
+      <span aria-hidden="true">&gt;&gt;&gt; </span>
+      {children}
+    </h2>
   );
 }
