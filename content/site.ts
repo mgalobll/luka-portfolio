@@ -61,7 +61,7 @@ export const site = {
     {
       title: "AI Engineer",
       org: "PX Inc.",
-      start: "[START DATE]", // TODO
+      start: "Jul 2026",
       end: null,
       tags: ["Agents", "RAG", "LLM ops"],
       summary:
@@ -71,7 +71,7 @@ export const site = {
       title: "Integrations Solutions Manager",
       org: "PX Inc.",
       start: "Jul 2024",
-      end: "[END DATE]", // TODO
+      end: "Jun 2026",
       tags: ["API integrations", "Automation"],
       summary:
         "Automated publisher onboarding, built the AI Integration Assistant, integrated third-party verification services and led an integrations pod. The path into engineering.",
@@ -112,13 +112,11 @@ export const site = {
       summary:
         "Ride-hailing for Tbilisi. Refactored with multi-phase autonomous agent runs behind a test-coverage gate.",
       tags: ["React Native", "FastAPI", "Postgres"],
-      // href: TODO
     },
     {
       title: "STROLL",
       summary: "Social walking app with geo queries and LLM-polished content.",
       tags: ["FastAPI", "PostGIS", "Claude"],
-      // href: TODO
     },
   ] satisfies Project[],
 
